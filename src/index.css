@@ -80,3 +80,59 @@
     top: 0;
   }
 }
+
+.search-results {
+  padding: clamp(0.875rem, 3vw, 1.5rem);
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  min-height: 500px;
+  color: #666;
+  line-height: 1.6;
+  scroll-margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.search-results:focus-visible {
+  outline: 2px solid #031f9e;
+  outline-offset: 2px;
+}
+
+.result-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.result-link:hover {
+  color: #146c43;
+}
+
+.result-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+  padding-top: 0.375rem;
+}
+
+.result-pages .btn {
+  transition: none;
+  min-width: 2.125rem;
+  min-height: 2.125rem;
+}
+
+@media (max-width: 23rem) {
+  .result-pages {
+    gap: 0.25rem;
+  }
+
+  .result-pages .btn {
+    padding-inline: 0.375rem;
+    min-width: 1.75rem;
+  }
+}

@@ -25,7 +25,7 @@ low-fidelity and 14 high-fidelity Figma screens before implementation.
 - Search 200 mock course records from 14 institutions
 - Match every selected requirement with **AND** filtering
 - Match at least one selected requirement with **OR** filtering
-- Browse results by institution, requirement, and course
+- Browse five schools, requirements, or courses per page and return to the same page when navigating back
 - Expand course cards to view descriptions, credits, and reference links
 - Save and remove course bookmarks without creating an account
 - Store bookmarks in `localStorage` on GitHub Pages or SQLite in local API mode
@@ -159,6 +159,7 @@ src/
       BadgerTransNavBar.jsx       # Main navigation
       pages/
         HomePage.jsx              # Search and results workflow
+        PaginatedResults.jsx      # Shared result pages and navigation
         RequirementBox.jsx        # Requirement and match controls
         SavedCoursesPage.jsx      # Saved courses and removal
         useSavedCourseIds.js      # Bookmark state and tab synchronization

@@ -1,31 +1,78 @@
-import React, { useState, useMemo, useContext } from 'react';
+import { useState, useMemo, useContext, useRef } from 'react';
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import RequirementBox from './RequirementBox';
+import PaginatedResults from './PaginatedResults';
 import { DataContext } from '../../DataContext';
 import { makeKey } from './useSavedCourseIds';
 
+function CourseCard({ course }) {
+    const { bookmarks } = useContext(DataContext);
+    const { saveId, isSaved, busy, error } = bookmarks;
+    const [expanded, setExpanded] = useState(false);
+    const id = makeKey(course);
+    const saved = isSaved(id);
+
+    return (
+        <Card border="success" style={{ marginBottom: 12 }}>
+            <Card.Body>
+                <Button variant="success" size="sm" className="float-end ms-2"
+                    disabled={busy || !!error || saved} onClick={() => saveId(id)}>
+                    {saved ? '✓ Saved' : 'Save'}
+                </Button>
+                <div><strong>{course.courseCode}</strong> {course.courseName}</div>
+                <div><strong>Equivalent:</strong> {course.equivalent}</div>
+                <div><strong>Fulfills:</strong> {course.requirementsSatisfied.join(', ')}</div>
+            </Card.Body>
+            <Button variant="secondary" size="sm" aria-expanded={expanded}
+                onClick={() => setExpanded(!expanded)}>
+                {expanded ? 'Hide Details' : 'View Details'}
+            </Button>
+            {expanded && (
+                <Card.Footer>
+                    <strong>Link:</strong>{' '}
+                    <a href={course.link} target="_blank" rel="noopener noreferrer">{course.link}</a><br />
+                    <strong>Description:</strong> {course.shortDescription}<br />
+                    <strong>Credits:</strong> {course.credits}
+                </Card.Footer>
+            )}
+        </Card>
+    );
+}
+
 export default function HomePage() {
-
     const { courses, bookmarks, error: catalogError } = useContext(DataContext);
-    const { saveId, isSaved, busy, error, retry } = bookmarks;
+    const { error, retry } = bookmarks;
     const [requirements, setRequirements] = useState([]);
-
+    const [matchType, setMatchType] = useState('all');
+    const [school, setSchool] = useState(null);
+    const [breadth, setBreadth] = useState(null);
     const hasSearched = requirements.length > 0;
-    const [matchType, setMatchType] = useState('all'); //initial matching type
+    const results = useRef(null);
 
-    const [selectedSchoolIdx, setSelectedSchoolIdx] = useState(null); //first round search; returns school
-    const [selectedBreadthIdx, setSelectedBreadthIdx] = useState(null); //second round search for 'OR' requirement; returns fulfilled breadth
+    // Keep the parent page when returning from a school or requirement.
+    const [schoolPage, setSchoolPage] = useState(1);
+    const [breadthPage, setBreadthPage] = useState(1);
+    const [coursePage, setCoursePage] = useState(1);
 
-    const [expandedCourses, setExpandedCourses] = useState({}); //third round search for 'OR'; second round search for 'AND'
+    function focusResults() {
+        const panel = results.current;
+        panel.focus({ preventScroll: true });
+        const top = panel.getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight / 2) {
+            panel.scrollIntoView({ block: 'start' });
+        }
+    }
 
-    // Keep the last submitted selection until Search or Clear is pressed.
-    const handleSearch = (selected, mode) => {
+    function handleSearch(selected, mode) {
         setRequirements(selected);
         setMatchType(mode);
-        setSelectedSchoolIdx(null);
-        setSelectedBreadthIdx(null);
-        setExpandedCourses({});
-    };
+        setSchool(null);
+        setBreadth(null);
+        setSchoolPage(1);
+        setBreadthPage(1);
+        setCoursePage(1);
+        if (selected.length) focusResults();
+    }
 
     const groupedBySchool = useMemo(() => {
         if (!requirements.length) return [];
@@ -51,211 +98,119 @@ export default function HomePage() {
         }));
     }, [courses, requirements, matchType]);
 
-    //Expand course details
-    const toggleExpand = (idx) => {
-        setExpandedCourses(prev => ({
-            ...prev,
-            [idx]: !prev[idx]
-        }));
-    };
+    const showBreadths = school && matchType === 'any' && !breadth;
+    const matchingCourses = breadth
+        ? school.courses.filter(course => course.requirementsSatisfied.includes(breadth))
+        : school?.courses;
 
+    function changePage(number) {
+        if (!school) setSchoolPage(number);
+        else if (showBreadths) setBreadthPage(number);
+        else setCoursePage(number);
+        focusResults();
+    }
+
+    function goBack() {
+        if (breadth) setBreadth(null);
+        else setSchool(null);
+        focusResults();
+    }
 
     return (
-        <div>
-            <Container fluid className="mt-4">
-                <Row>
-                    {/* Requirement box part */}
-                    <Col md={4} style={{ marginTop: '-20px' }}>
-                        <RequirementBox onSearch={handleSearch} onClear={() => handleSearch([], 'all')} />
-                    </Col>
+        <Container fluid className="mt-4">
+            <Row>
+                <Col md={4} style={{ marginTop: '-20px' }}>
+                    <RequirementBox onSearch={handleSearch} onClear={() => handleSearch([], 'all')} />
+                </Col>
+                <Col md={8} className="mt-3 mt-md-0">
+                    <section ref={results} className="search-results" tabIndex={-1} aria-label="Search results">
+                        {error && <div role="alert">{error} <Button size="sm" onClick={retry}>Retry</Button></div>}
+                        {catalogError && <p role="alert">Could not load the course catalog.</p>}
+                        {!catalogError && !courses.length && <p role="status">Loading courses...</p>}
+                        {!hasSearched && courses.length > 0 && (
+                            <>
+                                <p>Explore {courses.length} mock transfer courses by UW-Madison requirement.</p>
+                                <p>Hover over or tap a circled i for tips.</p>
+                                <p>Save courses to revisit them later.</p>
+                            </>
+                        )}
 
-                    {/* result part */}
-                    <Col md={8} className="mt-3 mt-md-0">
-                        <div style={{
-                            backgroundColor: '#f5f5f5',
-                            border: '1px solid #e0e0e0',
-                            borderRadius: '8px',
-                            padding: '24px',
-                            minHeight: '500px',
-                            color: '#666',
-                            fontSize: '1rem',
-                            lineHeight: 1.6,
-                        }}>
-                            {error && <div role="alert">{error} <Button size="sm" onClick={retry}>Retry</Button></div>}
-                            {catalogError && <p role="alert">Could not load the course catalog.</p>}
-                            {!catalogError && !courses.length && <p role="status">Loading courses...</p>}
-                            {!hasSearched && courses.length > 0 && (
-                                <>
-                                    <p>Explore {courses.length} mock transfer courses by UW-Madison requirement.</p>
-                                    <p>Hover over or tap a circled i for tips.</p>
-                                    <p>Save courses to revisit them later.</p>
-                                </>
-                            )}
+                        {hasSearched && courses.length > 0 && groupedBySchool.length === 0 && (
+                            <p role="status">No matching courses. Try fewer requirements or Match any (OR).</p>
+                        )}
 
-                            {hasSearched && courses.length > 0 && groupedBySchool.length === 0 && (
-                                <p role="status">No matching courses. Try fewer requirements or Match any (OR).</p>
-                            )}
-
-                            {/* First round of search; returns a list of schools */}
-                            {hasSearched && groupedBySchool.length > 0 && selectedSchoolIdx === null && (
-                                groupedBySchool.map((school, idx) => (
-                                    <Card key={idx} onClick={() => setSelectedSchoolIdx(idx)} border="success" style={{ marginBottom: 12, cursor: 'pointer' }}>
+                        {!school && groupedBySchool.length > 0 && (
+                            <PaginatedResults items={groupedBySchool} label="schools"
+                                page={schoolPage} onPageChange={changePage}>
+                                {item => (
+                                    <Card key={item.institution} border="success" style={{ marginBottom: 12 }}>
                                         <Card.Body>
-                                            <Card.Title>{school.institution}</Card.Title>
+                                            <Card.Title>
+                                                <button type="button" className="result-link stretched-link"
+                                                    onClick={() => {
+                                                        setSchool(item);
+                                                        setBreadthPage(1);
+                                                        setCoursePage(1);
+                                                        focusResults();
+                                                    }}>
+                                                    {item.institution}
+                                                </button>
+                                            </Card.Title>
                                             <Card.Subtitle className="mb-2 text-muted">
-                                                {school.city}, {school.stateAbbrev}
+                                                {item.city}, {item.stateAbbrev}
                                             </Card.Subtitle>
                                             <Card.Text>
-                                                {school.courses.length} matching course{school.courses.length === 1 ? '' : 's'}
-                                                {' · '}{school.requirementsSatisfied.join(', ')}
+                                                {item.courses.length} matching course{item.courses.length === 1 ? '' : 's'}
+                                                {' · '}{item.requirementsSatisfied.join(', ')}
                                             </Card.Text>
                                         </Card.Body>
                                     </Card>
-                                ))
+                                )}
+                            </PaginatedResults>
+                        )}
 
-                            )
-                            }
+                        {school && (
+                            <>
+                                <Button variant="outline-secondary" size="sm" onClick={goBack} className="mb-3">
+                                    ← Back to {breadth ? 'breadth' : 'schools'}
+                                </Button>
+                                <p>
+                                    {school.institution}
+                                    {breadth && ` · ${breadth}`}
+                                    {!showBreadths && ` · ${matchingCourses.length} course${matchingCourses.length === 1 ? '' : 's'}`}
+                                </p>
+                            </>
+                        )}
 
-                            {/* Second round of search for 'AND'; returns a list of courses */}
-                            {hasSearched && selectedSchoolIdx !== null && matchType === 'all' && (
-                                <div>
-                                    <Button
-                                        variant="outline-secondary"
-                                        size="sm"
-                                        onClick={() => { setSelectedSchoolIdx(null); setExpandedCourses({}) }}
-                                        className="mb-3"
-                                    >
-                                        ← Back to schools
-                                    </Button>
+                        {showBreadths && (
+                            <PaginatedResults items={school.requirementsSatisfied} label="requirements"
+                                page={breadthPage} onPageChange={changePage}>
+                                {req => (
+                                    <Card key={req} border="success" style={{ marginBottom: 12 }}>
+                                        <Card.Body>
+                                            <button type="button" className="result-link stretched-link"
+                                                onClick={() => {
+                                                    setBreadth(req);
+                                                    setCoursePage(1);
+                                                    focusResults();
+                                                }}>
+                                                {req}
+                                            </button>
+                                        </Card.Body>
+                                    </Card>
+                                )}
+                            </PaginatedResults>
+                        )}
 
-                                    <p>
-                                        {groupedBySchool[selectedSchoolIdx].institution}
-                                        {' '}— matched{' '}
-                                        {groupedBySchool[selectedSchoolIdx].requirementsSatisfied.length}{' '}
-                                        requirement{groupedBySchool[selectedSchoolIdx].requirementsSatisfied.length > 1 ? 's' : ''}
-                                    </p>
-
-                                    {groupedBySchool[selectedSchoolIdx].courses.map((course, idx) => (
-                                        <Card key={idx} border="success" style={{ marginBottom: 12 }}>
-                                            <Button variant="success" size="sm" className="position-absolute top-0 end-0 m-2"
-                                                disabled={busy || !!error || isSaved(makeKey(course))}
-                                                onClick={() => saveId(makeKey(course))}>Save</Button>
-                                            {isSaved(makeKey(course)) && (
-                                                <span style={{ marginLeft: 6, fontSize: 12 }}>✓ Saved</span>
-                                            )}
-                                            <Card.Body>
-                                                <div className="me-5 pe-3"><strong>{course.courseCode}</strong> {course.courseName}</div>
-                                                <div><strong>Equivalent:</strong> {course.equivalent}</div>
-                                                <div>
-                                                    <strong>Fulfills:</strong> {course.requirementsSatisfied.join(', ')}
-                                                </div>
-
-
-                                            </Card.Body>
-                                            <Button variant='secondary' size="sm" onClick={() => toggleExpand(idx)}>{expandedCourses[idx] ? 'Hide Details' : 'View Details'}</Button>
-
-                                            {expandedCourses[idx] && (
-                                                <Card.Footer>
-                                                    <p><strong>Requirement(s) Satisfied:</strong> {course.requirementsSatisfied.join(', ')}<br />
-                                                        <strong>Link:</strong>{' '}<a href={course.link} target="_blank" rel="noopener noreferrer">{course.link}</a><br />
-                                                        <strong>Description:</strong> {course.shortDescription}<br />
-                                                        <strong>Credits:</strong> {course.credits}</p>
-                                                </Card.Footer>
-                                            )}
-
-                                        </Card>
-                                    ))}
-
-                                </div>
-                            )
-                            }
-
-                            {/* Second round search for 'OR'; returns a list of breadth requirements */}
-                            {hasSearched && selectedSchoolIdx !== null && matchType !== 'all' && selectedBreadthIdx === null && (
-                                <div>
-                                    <Button
-                                        variant="outline-secondary"
-                                        size="sm"
-                                        onClick={() => setSelectedSchoolIdx(null)}
-                                        className="mb-3"
-                                    >
-                                        ← Back to schools
-                                    </Button>
-
-                                    <p>
-                                        {groupedBySchool[selectedSchoolIdx].institution}
-                                    </p>
-
-                                    {groupedBySchool[selectedSchoolIdx].requirementsSatisfied.map((req, idx) => (
-                                        <Card key={idx} onClick={() => { setSelectedBreadthIdx(idx); setExpandedCourses({}); }} border="success" style={{ marginBottom: 12, cursor: 'pointer' }}>
-                                            <Card.Body>
-                                                {req}:
-                                            </Card.Body>
-                                        </Card>
-                                    ))}
-
-
-                                </div>
-                            )}
-
-                            {/* Third round search for 'OR'; returns a list of courses  */}
-                            {hasSearched && selectedSchoolIdx !== null && matchType !== 'all' && selectedBreadthIdx !== null && (
-                                (() => {
-                                    const school = groupedBySchool[selectedSchoolIdx];
-                                    const breadth = school.requirementsSatisfied[selectedBreadthIdx];
-                                    const coursesInBreadth = school.courses.filter(c => c.requirementsSatisfied.includes(breadth));
-
-                                    return (
-                                        <div>
-                                            <Button variant='outline-secondary' size='sm' onClick={() => { setSelectedBreadthIdx(null); setExpandedCourses({}) }} className="mb-3">
-                                                ← Back to breadth
-                                            </Button>
-
-                                            <p>{school.institution} - {breadth} ({coursesInBreadth.length}{' '}
-                                                course{coursesInBreadth.length > 1 ? 's' : ''})
-                                            </p>
-
-                                            {coursesInBreadth.map((course, idx) => (
-                                                <Card key={idx} border='success' style={{ marginBottom: 12 }}>
-                                                    <Card.Body>
-                                                        <Button variant="success" size="sm" className="position-absolute top-0 end-0 m-2"
-                                                            disabled={busy || !!error || isSaved(makeKey(course))}
-                                                            onClick={() => saveId(makeKey(course))}>Save</Button>
-                                                        {isSaved(makeKey(course)) && (
-                                                            <span style={{ marginLeft: 6, fontSize: 12 }}>✓ Saved</span>
-                                                        )}
-                                                        <div className="me-5 pe-3"><strong>{course.courseCode}</strong> {course.courseName}</div>
-                                                        <div><strong>Equivalent:</strong> {course.equivalent}</div>
-                                                        <div>
-                                                            <strong>Fulfills:</strong>{' '}
-                                                            {course.requirementsSatisfied.join(', ')}
-                                                        </div>
-                                                    </Card.Body>
-                                                    <Button variant='secondary' size="sm" onClick={() => toggleExpand(idx)}>{expandedCourses[idx] ? 'Hide Details' : 'View Details'}</Button>
-                                                    {expandedCourses[idx] && (
-                                                        <Card.Footer>
-                                                            <p><strong>Requirement(s) Satisfied:</strong> {course.requirementsSatisfied.join(', ')}<br />
-                                                                <strong>Link:</strong>{' '}<a href={course.link} target="_blank" rel="noopener noreferrer">{course.link}</a><br />
-                                                                <strong>Description:</strong> {course.shortDescription}<br />
-                                                                <strong>Credits:</strong> {course.credits}</p>
-                                                        </Card.Footer>
-                                                    )}
-                                                </Card>
-                                            ))}
-
-                                        </div>
-                                    );
-                                })()
-                            )}
-
-                        </div>
-                    </Col>
-
-                </Row>
-            </Container>
-
-
-        </div>
-
-    )
+                        {school && !showBreadths && (
+                            <PaginatedResults items={matchingCourses} label="courses"
+                                page={coursePage} onPageChange={changePage}>
+                                {course => <CourseCard key={makeKey(course)} course={course} />}
+                            </PaginatedResults>
+                        )}
+                    </section>
+                </Col>
+            </Row>
+        </Container>
+    );
 }
