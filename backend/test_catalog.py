@@ -10,6 +10,7 @@ COURSES = json.loads((DATA / "courses_with_course_descriptions.json").read_text(
 
 class CatalogTests(unittest.TestCase):
     def test_catalog_and_summary_match(self):
+        """Compare the two catalogs and check course identifiers and descriptions."""
         summary = json.loads((DATA / "CoursesData.json").read_text(encoding="utf-8"))
         self.assertEqual(len(COURSES), 200)
         self.assertEqual(len(summary), len(COURSES))
@@ -20,6 +21,7 @@ class CatalogTests(unittest.TestCase):
             self.assertNotIn("/", course["courseName"])  # Used in the bookmark URL.
 
     def test_filter_options(self):
+        """Check that the catalog covers exactly the twelve filter options."""
         self.assertEqual({r for c in COURSES for r in c["requirementsSatisfied"]}, {
             "Communication A", "Communication B", "Ethnic", "World Language",
             "Literature", "Humanities", "Social Science", "Natural Science",
@@ -27,6 +29,7 @@ class CatalogTests(unittest.TestCase):
         })
 
     def test_requirement_combinations(self):
+        """Check required and incompatible tag combinations for every course."""
         for course in COURSES:
             with self.subTest(course=course["courseName"]):
                 tags = set(course["requirementsSatisfied"])

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Button, Overlay, Tooltip } from 'react-bootstrap';
+import { useEffect, useState } from 'react';
+import { Button } from 'react-bootstrap';
 
 const requirements = [
     'Communication A',
@@ -29,6 +29,28 @@ export default function RequirementsBox(props) {
 
     const [tip, setTip] = useState(null);
     const [showError, setShowError] = useState(false);
+
+    useEffect(() => {
+        if (!tip) return;
+
+        function dismiss(event) {
+            if (event.key === 'Escape' || (event.type === 'pointerdown' && event.target !== tip.target)) {
+                setTip(null);
+            }
+        }
+
+        document.addEventListener('keydown', dismiss);
+        document.addEventListener('pointerdown', dismiss);
+        return () => {
+            document.removeEventListener('keydown', dismiss);
+            document.removeEventListener('pointerdown', dismiss);
+        };
+    }, [tip]);
+
+    function showTip(req, target) {
+        const below = target.getBoundingClientRect().top < window.innerHeight / 2;
+        setTip({ req, target, below });
+    }
 
     const toggleReq = (req) => {
         setShowError(false);
@@ -80,45 +102,41 @@ export default function RequirementsBox(props) {
                             <input type="checkbox" checked={selectedReqs.includes(req)} onChange={() => toggleReq(req)} style={{ marginRight: 8, cursor: 'pointer' }} />
                             <span style={{ flex: 1 }}>{req}</span></label>
                         {tips[req] && (
-                            <button
-                                type="button"
-                                className="requirement-info"
-                                aria-label={`About ${req}`}
-                                aria-describedby={tip?.req === req ? 'requirement-tip' : undefined}
-                                onPointerEnter={e => {
-                                    if (e.pointerType === 'mouse') setTip({ req, target: e.currentTarget });
-                                }}
-                                onPointerLeave={e => {
-                                    if (e.pointerType === 'mouse') setTip(null);
-                                }}
-                                onFocus={e => setTip({ req, target: e.currentTarget })}
-                                onClick={e => setTip({ req, target: e.currentTarget })}
-                                onBlur={() => setTip(null)}
-                            >
-                                i
-                            </button>
+                            <span className="requirement-help">
+                                <button
+                                    type="button"
+                                    className="requirement-info"
+                                    aria-label={`About ${req}`}
+                                    aria-describedby={tip?.req === req ? 'requirement-tip' : undefined}
+                                    onPointerEnter={e => {
+                                        if (e.pointerType === 'mouse') showTip(req, e.currentTarget);
+                                    }}
+                                    onPointerLeave={e => {
+                                        if (e.pointerType === 'mouse') setTip(null);
+                                    }}
+                                    onFocus={e => showTip(req, e.currentTarget)}
+                                    onClick={e => showTip(req, e.currentTarget)}
+                                    onBlur={() => {
+                                        if (tip?.req === req) setTip(null);
+                                    }}
+                                >
+                                    i
+                                </button>
+                                {tip?.req === req && (
+                                    <span
+                                        role="tooltip"
+                                        id="requirement-tip"
+                                        className={tip.below ? 'requirement-tip below' : 'requirement-tip'}
+                                    >
+                                        {tips[req]}
+                                    </span>
+                                )}
+                            </span>
                         )}
                     </div>
                 ))}
             </fieldset>
 
-            <Overlay
-                target={tip?.target}
-                show={!!tip}
-                placement="right"
-                flip
-                popperConfig={{
-                    modifiers: [{ name: 'flip', options: { fallbackPlacements: ['top-end', 'bottom-end'] } }],
-                }}
-                transition={false}
-                rootClose
-                rootCloseEvent="mousedown"
-                onHide={() => setTip(null)}
-            >
-                <Tooltip id="requirement-tip" className="requirement-tip">
-                    {tips[tip?.req]}
-                </Tooltip>
-            </Overlay>
             {showError && <p className="text-danger small mb-0" role="alert">Select a requirement before searching.</p>}
 
             <div

@@ -15,6 +15,7 @@ BrowserId = Annotated[UUID4, Header(alias="X-Browser-Id")]
 
 
 def create_app(db_path: Path = HERE / "bookmarks.sqlite3") -> FastAPI:
+    """Load the course catalog, initialize SQLite, and register the bookmark routes."""
     app = FastAPI(title="Badger Course Bookmarks")
 
     # Match makeKey() in React so both modes use the same course identifiers.
@@ -34,6 +35,7 @@ def create_app(db_path: Path = HERE / "bookmarks.sqlite3") -> FastAPI:
 
     @app.get("/api/bookmarks")
     def list_bookmarks(browser_id: BrowserId) -> list[str]:
+        """Return this browser's saved course IDs in alphabetical order."""
         with closing(sqlite3.connect(db_path)) as db:
             rows = db.execute(
                 "SELECT course_id FROM bookmarks WHERE browser_id = ? ORDER BY course_id",
@@ -43,6 +45,7 @@ def create_app(db_path: Path = HERE / "bookmarks.sqlite3") -> FastAPI:
 
     @app.put("/api/bookmarks/{course_id}", status_code=204)
     def save_bookmark(course_id: str, browser_id: BrowserId):
+        """Save a known course once per browser, even if the request is repeated."""
         if course_id not in course_ids:
             raise HTTPException(status_code=404, detail="Unknown course")
 
@@ -56,6 +59,7 @@ def create_app(db_path: Path = HERE / "bookmarks.sqlite3") -> FastAPI:
 
     @app.delete("/api/bookmarks/{course_id}", status_code=204)
     def remove_bookmark(course_id: str, browser_id: BrowserId):
+        """Remove this browser's bookmark if it exists."""
         with closing(sqlite3.connect(db_path)) as db:
             db.execute(
                 "DELETE FROM bookmarks WHERE browser_id = ? AND course_id = ?",
