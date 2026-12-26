@@ -29,11 +29,11 @@
   {
     "courseName": "U.S. History I",
     "courseCode": "HIST 110",
-    "equivalent": "HIST 202 - U.S. History since 1877",
+    "equivalent": "HIST 201 - U.S. History to 1877",
     "institution": "Fox Valley Technical College",
     "city": "Appleton",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["Social Science", "Humanities"]
+    "requirementsSatisfied": ["Humanities", "Social Science"]
   },
   {
     "courseName": "General Physics I",
@@ -141,7 +141,7 @@
     "institution": "Fox Valley Technical College",
     "city": "Appleton",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["Ethnic Studies", "Social Science"]
+    "requirementsSatisfied": ["Ethnic", "Social Science"]
   },
   {
     "courseName": "Developmental Psychology",
@@ -168,7 +168,7 @@
     "institution": "Milwaukee Area Technical College",
     "city": "Milwaukee",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["Natural Science"]
+    "requirementsSatisfied": ["Natural Science", "Physical Science"]
   },
   {
     "courseName": "Bioinformatics",
@@ -177,9 +177,8 @@
     "institution": "Fox Valley Technical College",
     "city": "Appleton",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["Natural Science", "Programming"]
+    "requirementsSatisfied": ["Natural Science", "Biological Science", "Programming"]
   },
-
   {
     "courseName": "Introduction to Philosophy",
     "courseCode": "PHIL 101",
@@ -187,16 +186,21 @@
     "institution": "University of Minnesota",
     "city": "Minneapolis",
     "stateAbbrev": "MN",
-    "requirementsSatisfied": ["Humanities"]
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
   },
   {
     "courseName": "World Civilizations I",
     "courseCode": "HIST 110",
-    "equivalent": "HIST 201 - World Civilizations to 1500",
+    "equivalent": "HIST 101 - World Civilizations to 1500",
     "institution": "University of Iowa",
     "city": "Iowa City",
     "stateAbbrev": "IA",
-    "requirementsSatisfied": ["Social Science", "Humanities"]
+    "requirementsSatisfied": [
+      "Humanities",
+      "Social Science"
+    ]
   },
   {
     "courseName": "English Composition",
@@ -205,7 +209,9 @@
     "institution": "Iowa State University",
     "city": "Ames",
     "stateAbbrev": "IA",
-    "requirementsSatisfied": ["Communication A"]
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
   },
   {
     "courseName": "Public Speaking",
@@ -214,7 +220,10 @@
     "institution": "Purdue University",
     "city": "West Lafayette",
     "stateAbbrev": "IN",
-    "requirementsSatisfied": ["Communication B", "Social Science"]
+    "requirementsSatisfied": [
+      "Communication B",
+      "Social Science"
+    ]
   },
   {
     "courseName": "Ethnic Studies",
@@ -223,7 +232,10 @@
     "institution": "Indiana University Bloomington",
     "city": "Bloomington",
     "stateAbbrev": "IN",
-    "requirementsSatisfied": ["Ethnic", "Humanities"]
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Humanities"
+    ]
   },
   {
     "courseName": "Spanish I",
@@ -232,7 +244,9 @@
     "institution": "Marquette University",
     "city": "Milwaukee",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["World Language"]
+    "requirementsSatisfied": [
+      "World Language"
+    ]
   },
   {
     "courseName": "American Literature",
@@ -241,7 +255,10 @@
     "institution": "Northern Illinois University",
     "city": "DeKalb",
     "stateAbbrev": "IL",
-    "requirementsSatisfied": ["Literature", "Humanities"]
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
   },
   {
     "courseName": "General Biology",
@@ -250,7 +267,10 @@
     "institution": "Michigan State University",
     "city": "East Lansing",
     "stateAbbrev": "MI",
-    "requirementsSatisfied": ["Biological Science", "Natural Science"]
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
   },
   {
     "courseName": "General Chemistry",
@@ -259,7 +279,10 @@
     "institution": "University of Wisconsin-Milwaukee",
     "city": "Milwaukee",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["Physical Science", "Natural Science"]
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
   },
   {
     "courseName": "Calculus I",
@@ -268,7 +291,9 @@
     "institution": "University of Minnesota",
     "city": "Minneapolis",
     "stateAbbrev": "MN",
-    "requirementsSatisfied": ["Basic Math and Stats"]
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
   },
   {
     "courseName": "Introduction to Programming",
@@ -277,7 +302,10 @@
     "institution": "University of Iowa",
     "city": "Iowa City",
     "stateAbbrev": "IA",
-    "requirementsSatisfied": ["Programming", "Basic Math and Stats"]
+    "requirementsSatisfied": [
+      "Basic Math and Stats",
+      "Programming"
+    ]
   },
   {
     "courseName": "American Government",
@@ -286,7 +314,9 @@
     "institution": "Purdue University",
     "city": "West Lafayette",
     "stateAbbrev": "IN",
-    "requirementsSatisfied": ["Social Science"]
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
   },
   {
     "courseName": "Creative Writing",
@@ -295,7 +325,10 @@
     "institution": "Iowa State University",
     "city": "Ames",
     "stateAbbrev": "IA",
-    "requirementsSatisfied": ["Literature", "Humanities"]
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
   },
   {
     "courseName": "Ethnic Literature",
@@ -304,7 +337,11 @@
     "institution": "Northern Illinois University",
     "city": "DeKalb",
     "stateAbbrev": "IL",
-    "requirementsSatisfied": ["Literature", "Ethnic"]
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Literature",
+      "Humanities"
+    ]
   },
   {
     "courseName": "Introduction to Astronomy",
@@ -313,7 +350,10 @@
     "institution": "University of Wisconsin-Platteville",
     "city": "Platteville",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["Natural Science", "Physical Science"]
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
   },
   {
     "courseName": "Environmental Science",
@@ -322,16 +362,21 @@
     "institution": "University of Minnesota",
     "city": "Minneapolis",
     "stateAbbrev": "MN",
-    "requirementsSatisfied": ["Natural Science"]
+    "requirementsSatisfied": [
+      "Natural Science"
+    ]
   },
   {
     "courseName": "World History II",
     "courseCode": "HIST 120",
-    "equivalent": "HIST 202 - World History since 1500",
+    "equivalent": "HIST 102 - World History since 1500",
     "institution": "University of Iowa",
     "city": "Iowa City",
     "stateAbbrev": "IA",
-    "requirementsSatisfied": ["Social Science", "Humanities"]
+    "requirementsSatisfied": [
+      "Humanities",
+      "Social Science"
+    ]
   },
   {
     "courseName": "Introduction to Art History",
@@ -340,7 +385,9 @@
     "institution": "Marquette University",
     "city": "Milwaukee",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["Humanities"]
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
   },
   {
     "courseName": "Music Appreciation",
@@ -349,7 +396,9 @@
     "institution": "Indiana University Bloomington",
     "city": "Bloomington",
     "stateAbbrev": "IN",
-    "requirementsSatisfied": ["Humanities"]
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
   },
   {
     "courseName": "Introduction to Psychology",
@@ -358,7 +407,9 @@
     "institution": "Michigan State University",
     "city": "East Lansing",
     "stateAbbrev": "MI",
-    "requirementsSatisfied": ["Social Science"]
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
   },
   {
     "courseName": "Introduction to Economics",
@@ -367,7 +418,9 @@
     "institution": "Purdue University",
     "city": "West Lafayette",
     "stateAbbrev": "IN",
-    "requirementsSatisfied": ["Social Science"]
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
   },
   {
     "courseName": "Physics for Life Sciences",
@@ -376,7 +429,11 @@
     "institution": "University of Wisconsin-Milwaukee",
     "city": "Milwaukee",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["Physical Science", "Biological Science"]
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science",
+      "Physical Science"
+    ]
   },
   {
     "courseName": "Organic Chemistry I",
@@ -385,7 +442,10 @@
     "institution": "University of Minnesota",
     "city": "Minneapolis",
     "stateAbbrev": "MN",
-    "requirementsSatisfied": ["Physical Science"]
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
   },
   {
     "courseName": "Microeconomics",
@@ -394,7 +454,9 @@
     "institution": "University of Iowa",
     "city": "Iowa City",
     "stateAbbrev": "IA",
-    "requirementsSatisfied": ["Social Science"]
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
   },
   {
     "courseName": "Shakespearean Drama",
@@ -403,7 +465,10 @@
     "institution": "Northern Illinois University",
     "city": "DeKalb",
     "stateAbbrev": "IL",
-    "requirementsSatisfied": ["Literature", "Humanities"]
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
   },
   {
     "courseName": "Multicultural Communication",
@@ -412,7 +477,10 @@
     "institution": "Marquette University",
     "city": "Milwaukee",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["Communication B", "Ethnic"]
+    "requirementsSatisfied": [
+      "Communication B",
+      "Ethnic"
+    ]
   },
   {
     "courseName": "Introduction to Data Science",
@@ -421,7 +489,10 @@
     "institution": "Iowa State University",
     "city": "Ames",
     "stateAbbrev": "IA",
-    "requirementsSatisfied": ["Programming", "Basic Math and Stats"]
+    "requirementsSatisfied": [
+      "Basic Math and Stats",
+      "Programming"
+    ]
   },
   {
     "courseName": "Survey of World Literature",
@@ -430,7 +501,10 @@
     "institution": "University of Wisconsin-Platteville",
     "city": "Platteville",
     "stateAbbrev": "WI",
-    "requirementsSatisfied": ["Literature", "Humanities"]
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
   },
   {
     "courseName": "Ethical Communication in Society",
@@ -441,8 +515,8 @@
     "stateAbbrev": "MN",
     "requirementsSatisfied": [
       "Communication B",
-      "Social Science",
-      "Humanities"
+      "Humanities",
+      "Social Science"
     ]
   },
   {
@@ -454,8 +528,8 @@
     "stateAbbrev": "IA",
     "requirementsSatisfied": [
       "Communication B",
-      "Humanities",
-      "Literature"
+      "Literature",
+      "Humanities"
     ]
   },
   {
@@ -467,8 +541,8 @@
     "stateAbbrev": "WI",
     "requirementsSatisfied": [
       "Ethnic",
-      "Social Science",
-      "Humanities"
+      "Humanities",
+      "Social Science"
     ]
   },
   {
@@ -480,8 +554,1751 @@
     "stateAbbrev": "MI",
     "requirementsSatisfied": [
       "Natural Science",
-      "Basic Math and Stats",
+      "Biological Science",
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "College Writing Workshop",
+    "courseCode": "WRIT 101",
+    "equivalent": "ENGL 102 - College Writing Workshop",
+    "institution": "Madison Area Technical College",
+    "city": "Madison",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Reading and Writing Arguments",
+    "courseCode": "ENG 108",
+    "equivalent": "ENGL 108 - Reading and Writing Arguments",
+    "institution": "Fox Valley Technical College",
+    "city": "Appleton",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Fundamentals of Speech",
+    "courseCode": "COMM 105",
+    "equivalent": "COMM 105 - Fundamentals of Speech",
+    "institution": "Milwaukee Area Technical College",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Research Writing",
+    "courseCode": "ENGL 112",
+    "equivalent": "ENGL 112 - Research Writing",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Writing About Art",
+    "courseCode": "WRIT 120",
+    "equivalent": "ENGL 120 - Writing About Art",
+    "institution": "University of Minnesota",
+    "city": "Minneapolis",
+    "stateAbbrev": "MN",
+    "requirementsSatisfied": [
+      "Communication A",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Rhetoric and Composition",
+    "courseCode": "RHET 103",
+    "equivalent": "ENGL 103 - Rhetoric and Composition",
+    "institution": "University of Iowa",
+    "city": "Iowa City",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Academic Writing and Inquiry",
+    "courseCode": "ENG 150",
+    "equivalent": "ENGL 150 - Academic Writing and Inquiry",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Presenting Ideas",
+    "courseCode": "COM 114",
+    "equivalent": "COMM 114 - Presenting Ideas",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "College Writing Through Memoir",
+    "courseCode": "WRT 125",
+    "equivalent": "ENGL 125 - College Writing Through Memoir",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Writing with Sources",
+    "courseCode": "ENGL 115",
+    "equivalent": "ENGL 115 - Writing with Sources",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Critical Reading and Composition",
+    "courseCode": "ENG 107",
+    "equivalent": "ENGL 107 - Critical Reading and Composition",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Writing in Digital Spaces",
+    "courseCode": "WRA 110",
+    "equivalent": "ENGL 110 - Writing in Digital Spaces",
+    "institution": "Michigan State University",
+    "city": "East Lansing",
+    "stateAbbrev": "MI",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Introduction to Academic Prose",
+    "courseCode": "ENGL 120",
+    "equivalent": "ENGL 121 - Introduction to Academic Prose",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Writing for the Public",
+    "courseCode": "ENGL 113",
+    "equivalent": "ENGL 113 - Writing for the Public",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication A"
+    ]
+  },
+  {
+    "courseName": "Small Group Communication",
+    "courseCode": "COMM 245",
+    "equivalent": "COMM 245 - Small Group Communication",
+    "institution": "Madison Area Technical College",
+    "city": "Madison",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Technical Writing",
+    "courseCode": "ENG 210",
+    "equivalent": "ENGL 210 - Technical Writing",
+    "institution": "Fox Valley Technical College",
+    "city": "Appleton",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication B"
+    ]
+  },
+  {
+    "courseName": "Interpersonal Communication",
+    "courseCode": "COMM 230",
+    "equivalent": "COMM 230 - Interpersonal Communication",
+    "institution": "Milwaukee Area Technical College",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Professional Presentations",
+    "courseCode": "COMM 215",
+    "equivalent": "COMM 215 - Professional Presentations",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication B"
+    ]
+  },
+  {
+    "courseName": "Reporting on Local Government",
+    "courseCode": "JOUR 310",
+    "equivalent": "JOUR 310 - Reporting on Local Government",
+    "institution": "University of Minnesota",
+    "city": "Minneapolis",
+    "stateAbbrev": "MN",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Researching American Cities",
+    "courseCode": "HIST 252",
+    "equivalent": "HIST 252 - Researching American Cities",
+    "institution": "University of Iowa",
+    "city": "Iowa City",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Humanities",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Ethics and Public Argument",
+    "courseCode": "PHIL 225",
+    "equivalent": "PHILOS 225 - Ethics and Public Argument",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Writing About Fiction",
+    "courseCode": "ENGL 280",
+    "equivalent": "ENGL 280 - Writing About Fiction",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Race and Media Representation",
+    "courseCode": "COMM 260",
+    "equivalent": "COMM 260 - Race and Media Representation",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Ethnic",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Performance and Public Speaking",
+    "courseCode": "THEA 235",
+    "equivalent": "THEA 235 - Performance and Public Speaking",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Writing for Social Research",
+    "courseCode": "SOC 305",
+    "equivalent": "SOC 305 - Writing for Social Research",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "African American Literary Criticism",
+    "courseCode": "LIT 315",
+    "equivalent": "LITR 315 - African American Literary Criticism",
+    "institution": "Michigan State University",
+    "city": "East Lansing",
+    "stateAbbrev": "MI",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Ethnic",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Audio Journalism",
+    "courseCode": "JAMS 240",
+    "equivalent": "JAMS 240 - Audio Journalism",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Writing for Software Teams",
+    "courseCode": "ENG 255",
+    "equivalent": "ENGL 255 - Writing for Software Teams",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Beginning Spanish I",
+    "courseCode": "SPAN 101",
+    "equivalent": "SPANISH 102 - Beginning Spanish I",
+    "institution": "Madison Area Technical College",
+    "city": "Madison",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "American Sign Language I",
+    "courseCode": "ASL 101",
+    "equivalent": "ASL 101 - American Sign Language I",
+    "institution": "Fox Valley Technical College",
+    "city": "Appleton",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "Elementary Hmong II",
+    "courseCode": "HMON 102",
+    "equivalent": "HMON 102 - Elementary Hmong II",
+    "institution": "Milwaukee Area Technical College",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "Elementary French I",
+    "courseCode": "FREN 101",
+    "equivalent": "FRENCH 101 - Elementary French I",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "Intermediate Japanese I",
+    "courseCode": "JPN 201",
+    "equivalent": "JPN 201 - Intermediate Japanese I",
+    "institution": "University of Minnesota",
+    "city": "Minneapolis",
+    "stateAbbrev": "MN",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "Elementary Korean II",
+    "courseCode": "KOR 102",
+    "equivalent": "KOR 102 - Elementary Korean II",
+    "institution": "University of Iowa",
+    "city": "Iowa City",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "Intermediate German II",
+    "courseCode": "GERM 202",
+    "equivalent": "GERMAN 202 - Intermediate German II",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "Intermediate Mandarin",
+    "courseCode": "CHIN 201",
+    "equivalent": "CHIN 201 - Intermediate Mandarin",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "Elementary Italian II",
+    "courseCode": "ITAL 102",
+    "equivalent": "ITAL 102 - Elementary Italian II",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "Beginning Arabic",
+    "courseCode": "ARAB 101",
+    "equivalent": "ARAB 101 - Beginning Arabic",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "Spanish for Heritage Speakers",
+    "courseCode": "SPAN 215",
+    "equivalent": "SPANISH 215 - Spanish for Heritage Speakers",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "World Language",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Intermediate Russian",
+    "courseCode": "RUSS 201",
+    "equivalent": "RUSS 201 - Intermediate Russian",
+    "institution": "Michigan State University",
+    "city": "East Lansing",
+    "stateAbbrev": "MI",
+    "requirementsSatisfied": [
+      "World Language"
+    ]
+  },
+  {
+    "courseName": "Portuguese Through Film",
+    "courseCode": "PORT 210",
+    "equivalent": "PORT 210 - Portuguese Through Film",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "World Language",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Latin Prose and Poetry",
+    "courseCode": "LATN 201",
+    "equivalent": "LATN 201 - Latin Prose and Poetry",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "World Language",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Introduction to Poetry",
+    "courseCode": "LIT 204",
+    "equivalent": "LITR 204 - Introduction to Poetry",
+    "institution": "Madison Area Technical College",
+    "city": "Madison",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Native American Storytelling",
+    "courseCode": "ENG 215",
+    "equivalent": "ENGL 215 - Native American Storytelling",
+    "institution": "Fox Valley Technical College",
+    "city": "Appleton",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Latino Literature in the United States",
+    "courseCode": "ENG 227",
+    "equivalent": "ENGL 227 - Latino Literature in the United States",
+    "institution": "Milwaukee Area Technical College",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "The Short Story",
+    "courseCode": "LIT 205",
+    "equivalent": "LITR 205 - The Short Story",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Asian American Fiction",
+    "courseCode": "ENGL 260",
+    "equivalent": "ENGL 260 - Asian American Fiction",
+    "institution": "University of Minnesota",
+    "city": "Minneapolis",
+    "stateAbbrev": "MN",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Francophone Short Stories",
+    "courseCode": "FREN 310",
+    "equivalent": "FRENCH 310 - Francophone Short Stories",
+    "institution": "University of Iowa",
+    "city": "Iowa City",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "World Language",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Science Fiction and Society",
+    "courseCode": "LIT 240",
+    "equivalent": "LITR 240 - Science Fiction and Society",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Translating German Drama",
+    "courseCode": "GER 305",
+    "equivalent": "GERMAN 305 - Translating German Drama",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "World Language",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "The Gothic Novel",
+    "courseCode": "ENG 280",
+    "equivalent": "ENGL 281 - The Gothic Novel",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Latin American Poetry",
+    "courseCode": "SPAN 330",
+    "equivalent": "SPANISH 330 - Latin American Poetry",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "World Language",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Myth and Epic",
+    "courseCode": "ENGL 265",
+    "equivalent": "ENGL 265 - Myth and Epic",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Black Women Writers in America",
+    "courseCode": "ENG 248",
+    "equivalent": "ENGL 248 - Black Women Writers in America",
+    "institution": "Michigan State University",
+    "city": "East Lansing",
+    "stateAbbrev": "MI",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Literature of the Great Lakes",
+    "courseCode": "ENGL 276",
+    "equivalent": "ENGL 276 - Literature of the Great Lakes",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Stories on Stage and Screen",
+    "courseCode": "LIT 290",
+    "equivalent": "LITR 290 - Stories on Stage and Screen",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Looking at Modern Art",
+    "courseCode": "ART 115",
+    "equivalent": "ART 115 - Looking at Modern Art",
+    "institution": "Madison Area Technical College",
+    "city": "Madison",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Jazz in American Culture",
+    "courseCode": "MUS 120",
+    "equivalent": "MUSIC 120 - Jazz in American Culture",
+    "institution": "Fox Valley Technical College",
+    "city": "Appleton",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Everyday Ethics",
+    "courseCode": "PHIL 125",
+    "equivalent": "PHILOS 125 - Everyday Ethics",
+    "institution": "Milwaukee Area Technical College",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Immigration in the Midwest",
+    "courseCode": "HIST 145",
+    "equivalent": "HIST 145 - Immigration in the Midwest",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Humanities",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "History of the Silk Roads",
+    "courseCode": "HIST 230",
+    "equivalent": "HIST 230 - History of the Silk Roads",
+    "institution": "University of Minnesota",
+    "city": "Minneapolis",
+    "stateAbbrev": "MN",
+    "requirementsSatisfied": [
+      "Humanities",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Art and Architecture of Rome",
+    "courseCode": "CLAS 214",
+    "equivalent": "CLAS 214 - Art and Architecture of Rome",
+    "institution": "University of Iowa",
+    "city": "Iowa City",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "World Religions",
+    "courseCode": "REL 210",
+    "equivalent": "REL 210 - World Religions",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Philosophy of Technology",
+    "courseCode": "PHIL 242",
+    "equivalent": "PHILOS 242 - Philosophy of Technology",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Music for Film",
+    "courseCode": "MUS 215",
+    "equivalent": "MUSIC 215 - Music for Film",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Theater History",
+    "courseCode": "THEA 210",
+    "equivalent": "THEA 210 - Theater History",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Civil Rights in the United States",
+    "courseCode": "HIST 280",
+    "equivalent": "HIST 280 - Civil Rights in the United States",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Humanities",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "History of Photography",
+    "courseCode": "ART 205",
+    "equivalent": "ART 205 - History of Photography",
+    "institution": "Michigan State University",
+    "city": "East Lansing",
+    "stateAbbrev": "MI",
+    "requirementsSatisfied": [
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Indigenous Cinema in North America",
+    "courseCode": "FILM 220",
+    "equivalent": "FILM 220 - Indigenous Cinema in North America",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Introduction to Formal Logic",
+    "courseCode": "PHIL 230",
+    "equivalent": "PHILOS 230 - Introduction to Formal Logic",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Humanities",
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "General Psychology",
+    "courseCode": "PSYC 101",
+    "equivalent": "PSYCH 101 - General Psychology",
+    "institution": "Madison Area Technical College",
+    "city": "Madison",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Personal Economics",
+    "courseCode": "ECON 115",
+    "equivalent": "ECON 115 - Personal Economics",
+    "institution": "Fox Valley Technical College",
+    "city": "Appleton",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Race and Urban Communities",
+    "courseCode": "SOC 215",
+    "equivalent": "SOC 215 - Race and Urban Communities",
+    "institution": "Milwaukee Area Technical College",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Social Psychology",
+    "courseCode": "PSYC 225",
+    "equivalent": "PSYCH 225 - Social Psychology",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Comparative Politics",
+    "courseCode": "POL 215",
+    "equivalent": "POL 215 - Comparative Politics",
+    "institution": "University of Minnesota",
+    "city": "Minneapolis",
+    "stateAbbrev": "MN",
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Human Geography",
+    "courseCode": "GEOG 205",
+    "equivalent": "GEOG 205 - Human Geography",
+    "institution": "University of Iowa",
+    "city": "Iowa City",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Immigration and American Society",
+    "courseCode": "SOC 230",
+    "equivalent": "SOC 230 - Immigration and American Society",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Quantitative Economics",
+    "courseCode": "ECON 251",
+    "equivalent": "ECON 251 - Quantitative Economics",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Social Science",
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Ethnicity and Identity in America",
+    "courseCode": "ANTH 250",
+    "equivalent": "ANTH 250 - Ethnicity and Identity in America",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Crime and Society",
+    "courseCode": "CRIM 220",
+    "equivalent": "CRIM 220 - Crime and Society",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Statistics in Psychology",
+    "courseCode": "PSYC 235",
+    "equivalent": "PSYCH 235 - Statistics in Psychology",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Social Science",
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Education and Racial Inequality",
+    "courseCode": "SOC 248",
+    "equivalent": "SOC 248 - Education and Racial Inequality",
+    "institution": "Michigan State University",
+    "city": "East Lansing",
+    "stateAbbrev": "MI",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Cities and Public Policy",
+    "courseCode": "URB 230",
+    "equivalent": "URB 230 - Cities and Public Policy",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Macroeconomic Principles",
+    "courseCode": "ECON 220",
+    "equivalent": "ECON 220 - Macroeconomic Principles",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Social Science"
+    ]
+  },
+  {
+    "courseName": "Human Biology",
+    "courseCode": "BIOL 110",
+    "equivalent": "BIOLOGY 110 - Human Biology",
+    "institution": "Madison Area Technical College",
+    "city": "Madison",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
       "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Anatomy and Physiology",
+    "courseCode": "BIOL 160",
+    "equivalent": "BIOLOGY 160 - Anatomy and Physiology",
+    "institution": "Fox Valley Technical College",
+    "city": "Appleton",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Microbiology",
+    "courseCode": "BIO 155",
+    "equivalent": "BIOLOGY 155 - Microbiology",
+    "institution": "Milwaukee Area Technical College",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Principles of Ecology",
+    "courseCode": "BIOL 140",
+    "equivalent": "BIOLOGY 140 - Principles of Ecology",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Genetics",
+    "courseCode": "BIOL 240",
+    "equivalent": "BIOLOGY 240 - Genetics",
+    "institution": "University of Minnesota",
+    "city": "Minneapolis",
+    "stateAbbrev": "MN",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Plant Diversity",
+    "courseCode": "BOT 220",
+    "equivalent": "BOT 220 - Plant Diversity",
+    "institution": "University of Iowa",
+    "city": "Iowa City",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Population Biology",
+    "courseCode": "BIOL 255",
+    "equivalent": "BIOLOGY 255 - Population Biology",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science",
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Computational Genetics",
+    "courseCode": "BIOL 275",
+    "equivalent": "BIOLOGY 275 - Computational Genetics",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science",
+      "Basic Math and Stats",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Cellular Neuroscience",
+    "courseCode": "NEUR 210",
+    "equivalent": "NEUR 210 - Cellular Neuroscience",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Cell Biology",
+    "courseCode": "BIOL 230",
+    "equivalent": "BIOLOGY 230 - Cell Biology",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Evolutionary Biology",
+    "courseCode": "BIOS 245",
+    "equivalent": "BIOLOGY 245 - Evolutionary Biology",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Animal Behavior",
+    "courseCode": "ZOO 205",
+    "equivalent": "ZOO 205 - Animal Behavior",
+    "institution": "Michigan State University",
+    "city": "East Lansing",
+    "stateAbbrev": "MI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Computing for Field Biology",
+    "courseCode": "BIO 265",
+    "equivalent": "BIOLOGY 265 - Computing for Field Biology",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Freshwater Ecology",
+    "courseCode": "BIOL 260",
+    "equivalent": "BIOLOGY 260 - Freshwater Ecology",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science"
+    ]
+  },
+  {
+    "courseName": "Conceptual Physics",
+    "courseCode": "PHYS 110",
+    "equivalent": "PHYSICS 110 - Conceptual Physics",
+    "institution": "Madison Area Technical College",
+    "city": "Madison",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
+  },
+  {
+    "courseName": "Chemistry of Materials",
+    "courseCode": "CHEM 110",
+    "equivalent": "CHEM 110 - Chemistry of Materials",
+    "institution": "Fox Valley Technical College",
+    "city": "Appleton",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
+  },
+  {
+    "courseName": "Earth Systems",
+    "courseCode": "GEOL 105",
+    "equivalent": "GEOL 105 - Earth Systems",
+    "institution": "Milwaukee Area Technical College",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
+  },
+  {
+    "courseName": "Physics with Algebra",
+    "courseCode": "PHYS 150",
+    "equivalent": "PHYSICS 150 - Physics with Algebra",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science",
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Stars and Galaxies",
+    "courseCode": "ASTR 215",
+    "equivalent": "ASTRON 215 - Stars and Galaxies",
+    "institution": "University of Minnesota",
+    "city": "Minneapolis",
+    "stateAbbrev": "MN",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
+  },
+  {
+    "courseName": "Analytical Chemistry",
+    "courseCode": "CHEM 220",
+    "equivalent": "CHEM 220 - Analytical Chemistry",
+    "institution": "University of Iowa",
+    "city": "Iowa City",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
+  },
+  {
+    "courseName": "Weather and Climate",
+    "courseCode": "MET 200",
+    "equivalent": "ATM OCN 200 - Weather and Climate",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
+  },
+  {
+    "courseName": "Computational Mechanics",
+    "courseCode": "PHYS 260",
+    "equivalent": "PHYSICS 260 - Computational Mechanics",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science",
+      "Basic Math and Stats",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Volcanoes and Earthquakes",
+    "courseCode": "GEOL 230",
+    "equivalent": "GEOL 230 - Volcanoes and Earthquakes",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
+  },
+  {
+    "courseName": "Light and Optics",
+    "courseCode": "PHYS 235",
+    "equivalent": "PHYSICS 235 - Light and Optics",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
+  },
+  {
+    "courseName": "Physical Chemistry Fundamentals",
+    "courseCode": "CHEM 215",
+    "equivalent": "CHEM 215 - Physical Chemistry Fundamentals",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science"
+    ]
+  },
+  {
+    "courseName": "Astronomical Data Processing",
+    "courseCode": "AST 245",
+    "equivalent": "ASTRON 245 - Astronomical Data Processing",
+    "institution": "Michigan State University",
+    "city": "East Lansing",
+    "stateAbbrev": "MI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Quantitative Meteorology",
+    "courseCode": "ATM 210",
+    "equivalent": "ATM OCN 210 - Quantitative Meteorology",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science",
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Biomechanics",
+    "courseCode": "PHYS 250",
+    "equivalent": "PHYSICS 250 - Biomechanics",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science",
+      "Physical Science"
+    ]
+  },
+  {
+    "courseName": "College Algebra",
+    "courseCode": "MATH 115",
+    "equivalent": "MATH 115 - College Algebra",
+    "institution": "Madison Area Technical College",
+    "city": "Madison",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Statistics for Everyday Decisions",
+    "courseCode": "STAT 115",
+    "equivalent": "STAT 115 - Statistics for Everyday Decisions",
+    "institution": "Fox Valley Technical College",
+    "city": "Appleton",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Trigonometry",
+    "courseCode": "MATH 120",
+    "equivalent": "MATH 120 - Trigonometry",
+    "institution": "Milwaukee Area Technical College",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Precalculus",
+    "courseCode": "MATH 165",
+    "equivalent": "MATH 165 - Precalculus",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Data Analysis in R",
+    "courseCode": "STAT 205",
+    "equivalent": "STAT 205 - Data Analysis in R",
+    "institution": "University of Minnesota",
+    "city": "Minneapolis",
+    "stateAbbrev": "MN",
+    "requirementsSatisfied": [
+      "Basic Math and Stats",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Calculus II",
+    "courseCode": "MATH 222",
+    "equivalent": "MATH 222 - Calculus II",
+    "institution": "University of Iowa",
+    "city": "Iowa City",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Linear Algebra",
+    "courseCode": "MATH 230",
+    "equivalent": "MATH 230 - Linear Algebra",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Probability Models",
+    "courseCode": "STAT 230",
+    "equivalent": "STAT 230 - Probability Models",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Discrete Mathematics",
+    "courseCode": "MATH 245",
+    "equivalent": "MATH 245 - Discrete Mathematics",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Statistics for Public Policy",
+    "courseCode": "STAT 235",
+    "equivalent": "STAT 235 - Statistics for Public Policy",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Social Science",
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Numerical Methods",
+    "courseCode": "MATH 255",
+    "equivalent": "MATH 255 - Numerical Methods",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Basic Math and Stats",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Statistical Computing",
+    "courseCode": "STAT 260",
+    "equivalent": "STAT 260 - Statistical Computing",
+    "institution": "Michigan State University",
+    "city": "East Lansing",
+    "stateAbbrev": "MI",
+    "requirementsSatisfied": [
+      "Basic Math and Stats",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Applied Calculus",
+    "courseCode": "MATH 215",
+    "equivalent": "MATH 215 - Applied Calculus",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Experimental Design",
+    "courseCode": "STAT 220",
+    "equivalent": "STAT 220 - Experimental Design",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Programming with Python",
+    "courseCode": "CS 120",
+    "equivalent": "COMP SCI 120 - Programming with Python",
+    "institution": "Madison Area Technical College",
+    "city": "Madison",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Web Scripting",
+    "courseCode": "IT 135",
+    "equivalent": "IT 135 - Web Scripting",
+    "institution": "Fox Valley Technical College",
+    "city": "Appleton",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Object-Oriented Programming",
+    "courseCode": "CS 155",
+    "equivalent": "COMP SCI 155 - Object-Oriented Programming",
+    "institution": "Milwaukee Area Technical College",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Programming in Java",
+    "courseCode": "CS 165",
+    "equivalent": "COMP SCI 165 - Programming in Java",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Data Structures",
+    "courseCode": "CSCI 205",
+    "equivalent": "COMP SCI 205 - Data Structures",
+    "institution": "University of Minnesota",
+    "city": "Minneapolis",
+    "stateAbbrev": "MN",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Database Programming",
+    "courseCode": "CS 225",
+    "equivalent": "COMP SCI 225 - Database Programming",
+    "institution": "University of Iowa",
+    "city": "Iowa City",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Software Construction",
+    "courseCode": "CS 210",
+    "equivalent": "COMP SCI 210 - Software Construction",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Algorithms and Discrete Models",
+    "courseCode": "CS 240",
+    "equivalent": "COMP SCI 240 - Algorithms and Discrete Models",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Basic Math and Stats",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Computational Social Science",
+    "courseCode": "INFO 210",
+    "equivalent": "INFO 210 - Computational Social Science",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Social Science",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Mobile Application Development",
+    "courseCode": "COSC 220",
+    "equivalent": "COMP SCI 220 - Mobile Application Development",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Systems Programming",
+    "courseCode": "CSCI 260",
+    "equivalent": "COMP SCI 260 - Systems Programming",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Simulations with Python",
+    "courseCode": "CSE 240",
+    "equivalent": "COMP SCI 241 - Simulations with Python",
+    "institution": "Michigan State University",
+    "city": "East Lansing",
+    "stateAbbrev": "MI",
+    "requirementsSatisfied": [
+      "Basic Math and Stats",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Interactive Web Applications",
+    "courseCode": "CS 245",
+    "equivalent": "COMP SCI 245 - Interactive Web Applications",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Programming for Engineers",
+    "courseCode": "CS 225",
+    "equivalent": "COMP SCI 226 - Programming for Engineers",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Great Lakes Environments",
+    "courseCode": "ENVS 215",
+    "equivalent": "ENV SCI 215 - Great Lakes Environments",
+    "institution": "Waukesha County Technical College",
+    "city": "Pewaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science"
+    ]
+  },
+  {
+    "courseName": "Biostatistics",
+    "courseCode": "BIO 275",
+    "equivalent": "BIOLOGY 276 - Biostatistics",
+    "institution": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Biological Science",
+      "Basic Math and Stats"
+    ]
+  },
+  {
+    "courseName": "Applied Survey Analytics",
+    "courseCode": "DS 225",
+    "equivalent": "DATA SCI 225 - Applied Survey Analytics",
+    "institution": "University of Wisconsin-Milwaukee",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Social Science",
+      "Basic Math and Stats",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Spanish in the United States",
+    "courseCode": "SPAN 255",
+    "equivalent": "SPANISH 255 - Spanish in the United States",
+    "institution": "University of Wisconsin-Platteville",
+    "city": "Platteville",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Ethnic",
+      "World Language",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Writing About Poetry",
+    "courseCode": "ENG 255",
+    "equivalent": "ENGL 256 - Writing About Poetry",
+    "institution": "Purdue University",
+    "city": "West Lafayette",
+    "stateAbbrev": "IN",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Literature",
+      "Humanities"
+    ]
+  },
+  {
+    "courseName": "Geoscience Programming",
+    "courseCode": "GEOS 235",
+    "equivalent": "GEOS 235 - Geoscience Programming",
+    "institution": "Northern Illinois University",
+    "city": "DeKalb",
+    "stateAbbrev": "IL",
+    "requirementsSatisfied": [
+      "Natural Science",
+      "Physical Science",
+      "Programming"
+    ]
+  },
+  {
+    "courseName": "Field Methods in Environmental Science",
+    "courseCode": "ENVS 208",
+    "equivalent": "ENV SCI 208 - Field Methods in Environmental Science",
+    "institution": "Marquette University",
+    "city": "Milwaukee",
+    "stateAbbrev": "WI",
+    "requirementsSatisfied": [
+      "Natural Science"
+    ]
+  },
+  {
+    "courseName": "Literary Research Seminar",
+    "courseCode": "ENGL 290",
+    "equivalent": "ENGL 290 - Literary Research Seminar",
+    "institution": "Iowa State University",
+    "city": "Ames",
+    "stateAbbrev": "IA",
+    "requirementsSatisfied": [
+      "Communication B",
+      "Literature",
+      "Humanities"
     ]
   }
 ]

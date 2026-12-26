@@ -1,4 +1,5 @@
 import './InfoPages.css';
+import { apiMode } from './bookmarkStore';
 
 const faqItems = [
   {
@@ -18,13 +19,14 @@ const faqItems = [
   },
   {
     question: 'Where are saved courses stored?',
-    answer:
-      'Saved course identifiers are stored in your browser using localStorage. The project does not require an account or send saved-course data to a server.',
+    answer: apiMode
+      ? 'The local Python server stores course identifiers in SQLite. A random identifier in your browser links this browser to its bookmarks.'
+      : 'Saved course identifiers are stored in your browser using localStorage. The project does not require an account or send saved-course data to a server.',
   },
   {
     question: 'Will my saved courses appear on another device?',
     answer:
-      'No. Saved courses remain in the browser and device where they were added. Clearing browser storage may also remove them.',
+      'No. Bookmarks are specific to this browser and device. Clearing browser storage can make them inaccessible.',
   },
   {
     question: 'Why might a course not appear in the results?',

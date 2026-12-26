@@ -1,13 +1,11 @@
-import React, { createContext, useState, useEffect } from 'react';
-
-export const DataContext = createContext({
-    courses: [],
-    error: null,
-});
+import { useState, useEffect } from 'react';
+import { DataContext } from './DataContext';
+import { useSavedCourseIds } from './nav/pages/useSavedCourseIds';
 
 export function DataProvider({ children }) {
     const [courses, setCourses] = useState([]);
     const [error, setError] = useState(null);
+    const bookmarks = useSavedCourseIds();
 
     useEffect(() => {
         const base = import.meta.env.BASE_URL;
@@ -27,7 +25,7 @@ export function DataProvider({ children }) {
     }, [])
 
     return (
-        <DataContext.Provider value={{ courses, error }}>
+        <DataContext.Provider value={{ courses, error, bookmarks }}>
             {children}
         </DataContext.Provider>
     );

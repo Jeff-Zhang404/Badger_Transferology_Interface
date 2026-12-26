@@ -1,88 +1,61 @@
 import { useState, useEffect, useCallback } from 'react';
+import { apiMode, changeKey, loadIds, updateId } from './bookmarkStore';
 
-//the key in localStorage
-const STORAGE_KEY = 'savedCoursesIds';
-
-//unique id for each course
 export const makeKey = (course) => `${course.institution}: ${course.courseCode} ${course.courseName}`;
 
-//helper method to read data from localStorage
-function loadFromStorage() {
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [];
-        return JSON.parse(raw);
-    } catch {
-        return [];
-    }
-
-}
-
-//helper method to save the localStorage data
-function persistToStorage(arr) {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-    } catch { }
-}
-
 export function useSavedCourseIds() {
+    const [savedIds, setSavedIds] = useState(new Set());
+    const [busy, setBusy] = useState(true);
+    const [error, setError] = useState(null);
+    const [revision, setRevision] = useState(0);
 
-    //read saved courses
-    const [savedIds, setSavedIds] = useState(() => new Set(loadFromStorage()));
+    const refresh = useCallback(() => {
+        setBusy(true);
+        setError(null);
+        setRevision(value => value + 1);
+    }, []);
 
     useEffect(() => {
-        const onStorage = (e) => {
-            if (e.key === STORAGE_KEY) {
-                const arr = loadFromStorage();
-                setSavedIds(new Set(arr));
-            }
-        };
+        function onStorage(event) {
+            if (event.key === changeKey || event.key === null) refresh();
+        }
         window.addEventListener('storage', onStorage);
         return () => window.removeEventListener('storage', onStorage);
-    }, []);
+    }, [refresh]);
 
-    //Save courses
-    const saveId = useCallback((id) => {
-        setSavedIds((prev) => {
-            if (prev.has(id)) {
-                alert(`${id} already saved.`);
-                return prev;
-            }
-            const next = new Set(prev);
-             //put this course to localStorage
-            next.add(id);
-            persistToStorage(Array.from(next)); //update localStorage
-            alert(`${id} saved.`);
-            return next;
-        });
-    }, []);
+    useEffect(() => {
+        // Ignore a slow response if another tab has already triggered a newer read.
+        let current = true;
+        loadIds()
+            .then(ids => {
+                if (current) setSavedIds(new Set(ids));
+            })
+            .catch(() => {
+                if (current) setError(apiMode
+                    ? 'Could not load bookmarks. Check the local API and browser storage.'
+                    : 'Could not read browser bookmarks.');
+            })
+            .finally(() => {
+                if (current) setBusy(false);
+            });
+        return () => { current = false; };
+    }, [revision]);
 
-    //unsave courses
-    const unsaveId = useCallback((id) => {
-        setSavedIds((prev) => {
-            if (!prev.has(id)) {
-                alert(`${id} is not in saved list.`);
-                return prev;
-            }
-            const next = new Set(prev);
-             //remove this course from localStorage
-            next.delete(id);
-            persistToStorage(Array.from(next));
-            alert(`${id} removed from saved.`); //update localStorage
-            return next;
-        });
-    }, []);
-
-    //judge whether a course has been saved
-    const isSaved = useCallback((id) => {
-        return savedIds.has(id);
-    }, [savedIds]);
+    async function change(id, save) {
+        setBusy(true);
+        try {
+            await updateId(id, save);
+            refresh();
+        } catch {
+            setError('Could not confirm the change. Retry to reload bookmarks.');
+            setBusy(false);
+        }
+    }
 
     return {
-        savedIds,
-        saveId,
-        unsaveId,
-        isSaved,
+        savedIds, busy, error, retry: refresh,
+        saveId: id => change(id, true),
+        unsaveId: id => change(id, false),
+        isSaved: id => savedIds.has(id),
     };
-
 }

@@ -1,0 +1,43 @@
+.requirement-info {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 0.25rem;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid #6e7d9c;
+  border-radius: 50%;
+  background: white;
+  color: #344c78;
+  font: bold 1rem/1 Georgia, serif;
+  cursor: help;
+}
+
+.requirement-info:hover,
+.requirement-info:focus-visible,
+.requirement-info[aria-describedby] {
+  color: white;
+  background: #031f9e;
+  border-color: #031f9e;
+}
+
+.requirement-info:focus-visible {
+  outline: 2px solid #031f9e;
+  outline-offset: 2px;
+}
+
+.requirement-tip.tooltip {
+  --bs-tooltip-bg: #162b52;
+  --bs-tooltip-max-width: min(17rem, 90vw);
+  --bs-tooltip-opacity: 1;
+  --bs-tooltip-padding-x: 0.875rem;
+  --bs-tooltip-padding-y: 0.625rem;
+  pointer-events: none;
+}
+
+.requirement-tip .tooltip-inner {
+  text-align: left;
+  line-height: 1.5;
+  box-shadow: 0 4px 12px #12214226;
+}

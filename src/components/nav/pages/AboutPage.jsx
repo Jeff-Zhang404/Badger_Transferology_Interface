@@ -22,7 +22,7 @@ export default function AboutPage() {
           </p>
           <p>
             The interface supports AND/OR requirement filters, school-based
-            results, course details, and browser-based bookmarks without requiring
+            results, course details, and bookmarks without requiring
             an account.
           </p>
         </section>

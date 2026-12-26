@@ -3,7 +3,7 @@ import React from "react";
 //import { HashRouter } from "react-router-dom";
 import BadgerTransNavBar  from "./nav/BadgerTransNavBar";
 import { Outlet } from "react-router";
-import { DataProvider } from './DataContext'
+import { DataProvider } from './DataProvider'
 
 
 export default function BadgerTransferology() {

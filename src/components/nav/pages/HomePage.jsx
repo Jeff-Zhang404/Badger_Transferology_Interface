@@ -2,14 +2,15 @@ import React, { useState, useMemo, useContext } from 'react';
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import RequirementBox from './RequirementBox';
 import { DataContext } from '../../DataContext';
-import { useSavedCourseIds, makeKey } from './useSavedCourseIds';
+import { makeKey } from './useSavedCourseIds';
 
 export default function HomePage() {
 
-    const { courses } = useContext(DataContext);
-    const [filteredCourses, setFilteredCourses] = useState([]); //filterd courses after clicking on 'search'
+    const { courses, bookmarks, error: catalogError } = useContext(DataContext);
+    const { saveId, isSaved, busy, error, retry } = bookmarks;
+    const [requirements, setRequirements] = useState([]);
 
-    const [hasSearched, setHasSearched] = useState(false); //identify whether 'search' button is clicked
+    const hasSearched = requirements.length > 0;
     const [matchType, setMatchType] = useState('all'); //initial matching type
 
     const [selectedSchoolIdx, setSelectedSchoolIdx] = useState(null); //first round search; returns school
@@ -17,66 +18,38 @@ export default function HomePage() {
 
     const [expandedCourses, setExpandedCourses] = useState({}); //third round search for 'OR'; second round search for 'AND'
 
-    const { saveId, isSaved } = useSavedCourseIds();
-
-
-
-
-
-    //   const navigate = useNavigate();
-
-    //Handle search
-    const handleSerch = (requirement, matchtype) => {
-        //Clear all things to prevent some strange and dangerous behaviors
-        setHasSearched(false);
-        setFilteredCourses([]);
+    // Keep the last submitted selection until Search or Clear is pressed.
+    const handleSearch = (selected, mode) => {
+        setRequirements(selected);
+        setMatchType(mode);
         setSelectedSchoolIdx(null);
         setSelectedBreadthIdx(null);
         setExpandedCourses({});
+    };
 
-        setMatchType(matchtype);
-
-        const filter = courses.filter(course => matchtype === 'all' ?
-            requirement.every(r => course.requirementsSatisfied.includes(r)) :
-            requirement.some(r => course.requirementsSatisfied.includes(r))
-        );
-        setFilteredCourses(filter);
-        setHasSearched(true);
-    }
-
-    //Handle Clear
-    const handleClear = () => {
-        setFilteredCourses([]);
-        setHasSearched(false);
-        setMatchType('all');
-        setSelectedSchoolIdx(null);
-        setSelectedBreadthIdx(null);
-        setExpandedCourses({});
-    }
-
-    //Group by school
     const groupedBySchool = useMemo(() => {
-        const m = {};
-        filteredCourses.forEach(course => {
-            const key = `${course.institution}`;
-            if (!m[key]) {
-                m[key] = { institution: course.institution, city: course.city, stateAbbrev: course.stateAbbrev, courses: [course], requirementsSatisfied: [...course.requirementsSatisfied], }
+        if (!requirements.length) return [];
+        const groups = new Map();
+        for (const course of courses) {
+            const matches = req => course.requirementsSatisfied.includes(req);
+            const match = matchType === 'all' ? requirements.every(matches) : requirements.some(matches);
+            if (!match) continue;
+
+            const { institution, city, stateAbbrev } = course;
+            if (!groups.has(institution)) {
+                groups.set(institution, { institution, city, stateAbbrev, courses: [] });
             }
-            else {
-                m[key].courses.push(course);
-                course.requirementsSatisfied.forEach(req => {
-                    if (!m[key].requirementsSatisfied.includes(req)) {
-                        m[key].requirementsSatisfied.push(req);
-                    }
-                })
-            }
-        })
+            groups.get(institution).courses.push(course);
+        }
 
-        return Object.values(m);
-
-    }, [filteredCourses]);
-
-    // console.log(groupedBySchool);
+        // Only group by requested tags. Individual cards still show every tag.
+        return Array.from(groups.values(), school => ({
+            ...school,
+            requirementsSatisfied: requirements.filter(req =>
+                school.courses.some(course => course.requirementsSatisfied.includes(req))
+            ),
+        }));
+    }, [courses, requirements, matchType]);
 
     //Expand course details
     const toggleExpand = (idx) => {
@@ -92,12 +65,12 @@ export default function HomePage() {
             <Container fluid className="mt-4">
                 <Row>
                     {/* Requirement box part */}
-                    <Col sm={4} style={{ marginTop: '-20px' }}>
-                        <RequirementBox onSearch={handleSerch} onClear={handleClear} />
+                    <Col md={4} style={{ marginTop: '-20px' }}>
+                        <RequirementBox onSearch={handleSearch} onClear={() => handleSearch([], 'all')} />
                     </Col>
 
                     {/* result part */}
-                    <Col sm={8}>
+                    <Col md={8} className="mt-3 mt-md-0">
                         <div style={{
                             backgroundColor: '#f5f5f5',
                             border: '1px solid #e0e0e0',
@@ -108,18 +81,19 @@ export default function HomePage() {
                             fontSize: '1rem',
                             lineHeight: 1.6,
                         }}>
-                            {!hasSearched && (
+                            {error && <div role="alert">{error} <Button size="sm" onClick={retry}>Retry</Button></div>}
+                            {catalogError && <p role="alert">Could not load the course catalog.</p>}
+                            {!catalogError && !courses.length && <p role="status">Loading courses...</p>}
+                            {!hasSearched && courses.length > 0 && (
                                 <>
-                                    <p>This tool can help UW-Madison students to find general education / breadth courses on other schools.</p>
-                                    <p>Hover your mouse over the “i” icon to view helpful tips.</p>
-                                    <p>Save courses locally to revisit them later.</p>
-
+                                    <p>Explore {courses.length} mock transfer courses by UW-Madison requirement.</p>
+                                    <p>Hover over or tap a circled i for tips.</p>
+                                    <p>Save courses to revisit them later.</p>
                                 </>
-
                             )}
 
-                            {hasSearched && groupedBySchool.length === 0 && (
-                                <p>No matching schools found.</p>
+                            {hasSearched && courses.length > 0 && groupedBySchool.length === 0 && (
+                                <p role="status">No matching courses. Try fewer requirements or Match any (OR).</p>
                             )}
 
                             {/* First round of search; returns a list of schools */}
@@ -132,8 +106,8 @@ export default function HomePage() {
                                                 {school.city}, {school.stateAbbrev}
                                             </Card.Subtitle>
                                             <Card.Text>
-                                                Fulfills: {school.requirementsSatisfied.join(', ')}
-                                                {matchType === 'all' ? ' concurrently' : ''}
+                                                {school.courses.length} matching course{school.courses.length === 1 ? '' : 's'}
+                                                {' · '}{school.requirementsSatisfied.join(', ')}
                                             </Card.Text>
                                         </Card.Body>
                                     </Card>
@@ -163,18 +137,17 @@ export default function HomePage() {
 
                                     {groupedBySchool[selectedSchoolIdx].courses.map((course, idx) => (
                                         <Card key={idx} border="success" style={{ marginBottom: 12 }}>
-                                            <Button variant='success' size="sm" className="position-absolute top-0 end-0 m-2" onClick={() => {
-                                                const key = makeKey(course);
-                                                saveId(key);
-                                            }}>Save</Button>
+                                            <Button variant="success" size="sm" className="position-absolute top-0 end-0 m-2"
+                                                disabled={busy || !!error || isSaved(makeKey(course))}
+                                                onClick={() => saveId(makeKey(course))}>Save</Button>
                                             {isSaved(makeKey(course)) && (
                                                 <span style={{ marginLeft: 6, fontSize: 12 }}>✓ Saved</span>
                                             )}
                                             <Card.Body>
-                                                <div><strong>Course number:</strong> {course.courseCode}</div>
+                                                <div className="me-5 pe-3"><strong>{course.courseCode}</strong> {course.courseName}</div>
                                                 <div><strong>Equivalent:</strong> {course.equivalent}</div>
                                                 <div>
-                                                    <strong>Fulfill:</strong> {course.requirementsSatisfied.join(', ')}
+                                                    <strong>Fulfills:</strong> {course.requirementsSatisfied.join(', ')}
                                                 </div>
 
 
@@ -214,7 +187,7 @@ export default function HomePage() {
                                     </p>
 
                                     {groupedBySchool[selectedSchoolIdx].requirementsSatisfied.map((req, idx) => (
-                                        <Card key={idx} onClick={() => setSelectedBreadthIdx(idx)} border="success" style={{ marginBottom: 12, cursor: 'pointer' }}>
+                                        <Card key={idx} onClick={() => { setSelectedBreadthIdx(idx); setExpandedCourses({}); }} border="success" style={{ marginBottom: 12, cursor: 'pointer' }}>
                                             <Card.Body>
                                                 {req}:
                                             </Card.Body>
@@ -245,17 +218,16 @@ export default function HomePage() {
                                             {coursesInBreadth.map((course, idx) => (
                                                 <Card key={idx} border='success' style={{ marginBottom: 12 }}>
                                                     <Card.Body>
-                                                        <Button variant='success' size="sm" className="position-absolute top-0 end-0 m-2" onClick={() => {
-                                                            const key = makeKey(course);
-                                                            saveId(key);
-                                                        }}>Save</Button>
+                                                        <Button variant="success" size="sm" className="position-absolute top-0 end-0 m-2"
+                                                            disabled={busy || !!error || isSaved(makeKey(course))}
+                                                            onClick={() => saveId(makeKey(course))}>Save</Button>
                                                         {isSaved(makeKey(course)) && (
                                                             <span style={{ marginLeft: 6, fontSize: 12 }}>✓ Saved</span>
                                                         )}
-                                                        <div><strong>Course number:</strong> {course.courseCode}</div>
+                                                        <div className="me-5 pe-3"><strong>{course.courseCode}</strong> {course.courseName}</div>
                                                         <div><strong>Equivalent:</strong> {course.equivalent}</div>
                                                         <div>
-                                                            <strong>Fulfill:</strong>{' '}
+                                                            <strong>Fulfills:</strong>{' '}
                                                             {course.requirementsSatisfied.join(', ')}
                                                         </div>
                                                     </Card.Body>

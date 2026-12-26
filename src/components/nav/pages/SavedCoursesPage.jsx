@@ -1,17 +1,20 @@
 import React, { useContext, useMemo } from 'react';
 import { DataContext } from '../../DataContext';
-import { useSavedCourseIds, makeKey } from './useSavedCourseIds';
+import { makeKey } from './useSavedCourseIds';
 import { Card, Button } from 'react-bootstrap';
 
 export default function SavedCoursesPage() {
-  const { courses } = useContext(DataContext);
-  const { savedIds, unsaveId } = useSavedCourseIds();
+  const { courses, error: courseError, bookmarks } = useContext(DataContext);
+  const { savedIds, unsaveId, busy, error, retry } = bookmarks;
 
   const savedCourses = useMemo(
     () => courses.filter((c) => savedIds.has(makeKey(c))),
     [courses, savedIds]
   );
 
+  if (courseError) return <div role="alert">Could not load the course catalog.</div>;
+  if (error) return <div role="alert">{error} <Button size="sm" onClick={retry}>Retry</Button></div>;
+  if (!courses.length || (busy && !savedIds.size)) return <div role="status">Loading saved courses…</div>;
   if (savedCourses.length === 0) return <div>No saved courses yet.</div>;
 
   return (
@@ -26,14 +29,14 @@ export default function SavedCoursesPage() {
             style={{ marginBottom: 12, position: 'relative' }}
           >
             <Card.Body>
-              <div>
-                <strong>Course number:</strong> {course.courseCode}
+              <div className="me-5 pe-4">
+                <strong>{course.courseCode}</strong> {course.courseName}
               </div>
               <div>
                 <strong>Equivalent:</strong> {course.equivalent}
               </div>
               <div>
-                <strong>Fulfill:</strong>{' '}
+                <strong>Fulfills:</strong>{' '}
                 {course.requirementsSatisfied.join(', ')}
               </div>
               <div>
@@ -45,6 +48,7 @@ export default function SavedCoursesPage() {
             <Button
               variant="danger"
               size="sm"
+              disabled={busy}
               onClick={() => {
                 unsaveId(makeKey(course));
               }}

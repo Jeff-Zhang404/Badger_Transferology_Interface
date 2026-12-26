@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Button } from 'react-bootstrap';
+import { useState } from 'react';
+import { Button, Overlay, Tooltip } from 'react-bootstrap';
 
 const requirements = [
     'Communication A',
@@ -16,18 +16,22 @@ const requirements = [
     'Programming',
 ];
 
-const tipItems = [
-    'Communication A',
-    'World Language',
-    'Literature',
-    'Natural Science',
-];
+const tips = {
+    'Communication A': 'If English is not your first language, check your DARS report and ask your advisor whether you need ESL 118.',
+    'World Language': 'Language requirements vary by program. Check languages.wisc.edu/policy/ and ask your advisor how your coursework applies.',
+    'Literature': 'In this demo, every Literature course also counts toward Humanities.',
+    'Natural Science': 'In this demo, Biological Science and Physical Science courses also count toward Natural Science.',
+};
 
 export default function RequirementsBox(props) {
     const [selectedReqs, setSelectedReqs] = useState([]);
     const [matchType, setMatchType] = useState('all');
 
+    const [tip, setTip] = useState(null);
+    const [showError, setShowError] = useState(false);
+
     const toggleReq = (req) => {
+        setShowError(false);
         setSelectedReqs(prev =>
             prev.includes(req)
                 ? prev.filter(x => x !== req)
@@ -36,6 +40,7 @@ export default function RequirementsBox(props) {
     };
 
     const handleClear = () => {
+        setShowError(false);
         setSelectedReqs([]);
         setMatchType('all');
         if (props.onClear) props.onClear();
@@ -43,7 +48,7 @@ export default function RequirementsBox(props) {
 
     const handleSearch = () => {
         if (selectedReqs.length === 0) {
-            alert('Please select at least one requirement.');
+            setShowError(true);
             return;
         }
         props.onSearch(selectedReqs, matchType);
@@ -59,7 +64,7 @@ export default function RequirementsBox(props) {
                     fontWeight: 500,
                 }}
             >
-                Select at least one requirements
+                Select at least one requirement
             </div>
 
             <fieldset
@@ -71,49 +76,50 @@ export default function RequirementsBox(props) {
             >
                 {requirements.map(req => (
                     <div key={req} style={{ display: 'flex', alignItems: 'center', marginBottom: 6 }}>
-                        <label htmlFor={req} style={{ display: 'flex', alignItems: 'center', flex: 1, cursor: 'pointer', margin: 0, }}>
+                        <label style={{ display: 'flex', alignItems: 'center', flex: 1, cursor: 'pointer', margin: 0, }}>
                             <input type="checkbox" checked={selectedReqs.includes(req)} onChange={() => toggleReq(req)} style={{ marginRight: 8, cursor: 'pointer' }} />
                             <span style={{ flex: 1 }}>{req}</span></label>
-                        {tipItems.includes(req) && (
-                            <Button
-                                variant="outline-secondary"
-                                size="sm"
-                                style={{
-                                    padding: 0,
-                                    minWidth: 20,
-                                    width: 20,
-                                    height: 20,
-                                    lineHeight: '20px',
-                                    fontSize: 10,
-                                    textAlign: 'center',
-                                    borderRadius: '50%',
-                                    border: '1px solid #aaa',
-                                    marginLeft: 4,
+                        {tips[req] && (
+                            <button
+                                type="button"
+                                className="requirement-info"
+                                aria-label={`About ${req}`}
+                                aria-describedby={tip?.req === req ? 'requirement-tip' : undefined}
+                                onPointerEnter={e => {
+                                    if (e.pointerType === 'mouse') setTip({ req, target: e.currentTarget });
                                 }}
-                                onClick={() => {
-                                    {
-                                        if (req === 'Communication A') {
-                                            alert('If you are an international student or English is not your primary language, please talk with your advisor and check your DARS report. You may have to take or transfer credit for ESL 118 to graduate.')
-                                        }
-                                        else if (req === 'World Language') {
-                                            alert('Please read https://languages.wisc.edu/policy/ and talk with your advisor to make decisions')
-                                        }
-                                        else if (req === 'Literature') {
-                                            alert('Literature credits can also be applied toward humanities requirements')
-                                        }
-                                        else {
-                                            alert('Generally, Biological Science and Physical Science can also fulfill Natural Science requirements')
-                                        }
-                                    }
+                                onPointerLeave={e => {
+                                    if (e.pointerType === 'mouse') setTip(null);
                                 }}
+                                onFocus={e => setTip({ req, target: e.currentTarget })}
+                                onClick={e => setTip({ req, target: e.currentTarget })}
+                                onBlur={() => setTip(null)}
                             >
                                 i
-                            </Button>
+                            </button>
                         )}
-
                     </div>
                 ))}
             </fieldset>
+
+            <Overlay
+                target={tip?.target}
+                show={!!tip}
+                placement="right"
+                flip
+                popperConfig={{
+                    modifiers: [{ name: 'flip', options: { fallbackPlacements: ['top-end', 'bottom-end'] } }],
+                }}
+                transition={false}
+                rootClose
+                rootCloseEvent="mousedown"
+                onHide={() => setTip(null)}
+            >
+                <Tooltip id="requirement-tip" className="requirement-tip">
+                    {tips[tip?.req]}
+                </Tooltip>
+            </Overlay>
+            {showError && <p className="text-danger small mb-0" role="alert">Select a requirement before searching.</p>}
 
             <div
                 style={{
